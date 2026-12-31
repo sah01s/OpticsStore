@@ -5,9 +5,10 @@ import {useRouter,usePathname} from 'next/navigation';
 import {ArrowLeft,ArrowRight,ChevronDown,Heart,Menu,Search,ShoppingCart,Tag,Truck,UserRound,X,Eye,Glasses} from 'lucide-react';
 import {getDeals,getInterests,getMe,logoutCustomer,type ApiDeals,type ApiInterest} from '@/lib/api';
 import {useStore} from '@/lib/store';
-import {PROMO_CODE,PROMO_TEXT,SHOW_PROMO_BANNER,collectionHref,productTypeHref} from '@/lib/config';
+import {PROMO_CODE,PROMO_TEXT,SHOW_PROMO_BANNER,collectionHref,productTypeHref,PRODUCT_TYPES,AUDIENCES} from '@/lib/config';
 import {useProductTypes} from './useProductTypes';
 import {StickerIcon} from './stickerIcons';
+import {EyewearIcon} from './eyewearIcons';
 import {Logo} from './Logo';
 
 export type StoreUser={name:string;email:string}|null;
@@ -121,13 +122,6 @@ export function SiteHeader({count,user}:{count:number;user?:StoreUser}){
     interests.forEach(i=>add(i.category_name,'/designs?category='+encodeURIComponent(i.category_slug)));
     return [...seen.values()].sort((a,b)=>a[0].localeCompare(b[0]));
   })();
-  // Category bar: the interests with the most designs (like TeePublic's Christmas, Music, Movies, ...)
-  // Category bar: a fixed, short list (in this order) of interests that have designs; long names are left out
-  // (they are still in the Shop menu). Others fill the gaps if some of these are missing.
-  const BAR=['funny','animals','anime','gaming','music','movies','food','vintage','astrology','self-care','sports','fantasy'];
-  const withDesigns=(interests||[]).filter(i=>(i.design_count??1)>0&&i.category_name.length<=12);
-  const barInterests=[...BAR.map(slug=>withDesigns.find(i=>i.category_slug===slug)).filter((i):i is ApiInterest=>!!i),
-    ...withDesigns.filter(i=>!BAR.includes(i.category_slug)).sort((a,b)=>(b.design_count||0)-(a.design_count||0))].slice(0,9);
   // Only product types that have an active product
   const types=useProductTypes();
   return <>
@@ -152,13 +146,13 @@ export function SiteHeader({count,user}:{count:number;user?:StoreUser}){
       {/* Category bar: Shop All Designs + interest stickers | See All Products + product stickers */}
       <nav className="ps-iconbar" aria-label="Categories and products">
         <div className="ps-iconbar-inner">
+          {/* left: what it is (Frames, Lenses, Sunglasses) | right: who it is for (Men, Women, Kids) */}
           <Link href="/designs" className="ps-iconbar-box">Shop<br/>All</Link>
-          {barInterests.map(i=><Link key={i.category_slug} href={'/designs?category='+encodeURIComponent(i.category_slug)} className="ps-iconbar-item">
-            <StickerIcon slug={i.category_slug} size={30}/>{i.category_name}</Link>)}
+          {PRODUCT_TYPES.map(t=><Link key={t.slug} href={productTypeHref(t.slug)} className="ps-iconbar-item">
+            <EyewearIcon kind={t.slug} size={30}/>{t.label}</Link>)}
           <span className="ps-iconbar-sep" aria-hidden="true"/>
-          <Link href="/designs?view=all" className="ps-iconbar-box">See All<br/>Products</Link>
-          {(types||[]).map(t=><Link key={t.slug} href={productTypeHref(t.slug)} className="ps-iconbar-item">
-            <StickerIcon slug={t.slug} size={30}/>{t.label}</Link>)}
+          {AUDIENCES.map(a=><Link key={a.slug} href={'/designs?category='+a.slug} className="ps-iconbar-item">
+            <EyewearIcon kind={a.slug} size={30}/>{a.label}</Link>)}
         </div>
       </nav>
     </header>

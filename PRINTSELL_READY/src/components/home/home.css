@@ -41,7 +41,7 @@
 .ps-header{background:#fff;border-bottom:1px solid var(--ps-border);position:relative;z-index:50}
 .ps-header-main{max-width:var(--ps-container);margin:0 auto;padding:14px var(--ps-gutter);min-height:76px;display:flex;align-items:center;gap:32px}
 .ps-logo{display:inline-flex;align-items:center;gap:10px;color:#111;white-space:nowrap;line-height:1}
-.ps-logo-mark{width:58px;height:44px;color:var(--ps-orange)}
+.ps-logo-mark{width:auto;height:46px}
 .ps-logo-name{font-size:30px;font-weight:800;letter-spacing:-.6px}
 .ps-logo.light{color:#fff}
 .ps-search{display:flex;flex:1 1 460px;max-width:470px;margin:0 auto;height:42px;border:1px solid #D1D5DB;border-radius:6px;overflow:hidden;background:#fff}
@@ -230,7 +230,7 @@ a.ps-type:hover{transform:translateY(-3px);box-shadow:var(--ps-shadow-lg);border
 footer.ps-footer{display:block;background:var(--ps-navy);color:#E5E7EB;padding:0}
 .ps-footer .ps-footer-inner{max-width:var(--ps-container);margin:0 auto;padding:30px var(--ps-gutter) 22px;display:grid;grid-template-columns:1.9fr repeat(4,1fr);gap:28px}
 .ps-footer .ps-footer-brand{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.ps-footer .ps-logo-mark{font-size:30px}
+.ps-footer .ps-logo-mark{height:44px}
 .ps-footer .ps-logo-name{font-size:26px}
 .ps-footer p{margin:0;font-size:13px;line-height:1.45;color:#9CA3AF}
 .ps-social{display:flex;gap:16px;margin-top:4px}
@@ -274,7 +274,7 @@ footer.ps-footer{display:block;background:var(--ps-navy);color:#E5E7EB;padding:0
   .ps-burger{display:block;order:1}
   /* header only: the footer logo must stay first in its column */
   .ps-header-main .ps-logo{order:2}
-  .ps-logo-mark{font-size:26px}
+  .ps-logo-mark{height:36px}
   .ps-logo-name{font-size:22px}
   .ps-actions{order:3;gap:18px;margin-left:auto}
   .ps-search{order:4;flex:1 0 100%;max-width:none;margin:0}
@@ -405,7 +405,7 @@ footer.ps-footer{display:block;background:var(--ps-navy);color:#E5E7EB;padding:0
 .ps-drawer-wrap.open .ps-drawer{transform:none}
 .ps-drawer a{color:#fff;text-decoration:none}
 .ps-drawer-top{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
-.ps-drawer-top .ps-logo{color:#fff}.ps-drawer-top .ps-logo-mark{font-size:24px}.ps-drawer-top .ps-logo-name{font-size:21px}
+.ps-drawer-top .ps-logo{color:#fff}.ps-drawer-top .ps-logo-mark{height:34px}.ps-drawer-top .ps-logo-name{font-size:21px}
 .ps-drawer-x,.ps-drawer-back{background:none;border:0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:700 14px var(--ps-font);padding:6px}
 .ps-drawer-x svg{width:20px;height:20px}.ps-drawer-back svg{width:18px;height:18px;color:#e4bfa1}
 .ps-drawer-x:hover,.ps-drawer-back:hover{color:#eed7c4}
@@ -464,7 +464,7 @@ footer.ps-footer{display:block;background:var(--ps-navy);color:#E5E7EB;padding:0
 @media (max-width:700px){.ps-deals-inner{padding:8px 12px;font-size:12.5px;gap:6px 12px}.ps-deals-note{display:none}}
 
 /* Abbasi Optics hero (drawn with code): warm brown background, gold glow behind the AO mark like the shop sign */
-.ao-hero{background:radial-gradient(ellipse at 78% 50%,#f6d79a 0%,#c9913f 22%,#5a3a1f 55%,#2e1f13 100%);color:#fff}
+.ao-hero{background:radial-gradient(ellipse at 78% 50%,#5a4019 0%,#2a1d10 40%,#120d08 100%);color:#fff}
 .ao-hero-inner{max-width:1392px;margin:0 auto;padding:64px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
 .ao-hero-copy{max-width:620px}
 .ao-hero .ps-hero-eyebrow{color:#f3c873;text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:13px;margin:0 0 10px}
@@ -474,5 +474,5 @@ footer.ps-footer{display:block;background:var(--ps-navy);color:#E5E7EB;padding:0
 .ao-hero .ps-hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
 .ao-hero .ps-hero-trust{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:26px 0 0;color:#f5eadc;font-size:14px}
 .ao-hero .ps-hero-trust li{display:flex;align-items:center;gap:6px}
-.ao-hero-mark{width:min(360px,34vw);height:auto;color:#4a2f18;filter:drop-shadow(0 0 28px rgba(255,214,140,.85))}
+.ao-hero-mark{width:min(380px,34vw);height:auto;filter:drop-shadow(0 0 26px rgba(255,214,140,.55))}
 @media(max-width:760px){.ao-hero-inner{flex-direction:column-reverse;padding:36px 18px;text-align:left}.ao-hero-mark{width:160px}}

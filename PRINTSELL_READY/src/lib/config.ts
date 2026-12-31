@@ -47,10 +47,15 @@ export const PRODUCT_TYPES:{slug:string; label:string; api:string}[] = [
   // Abbasi Optics: the 4 store pages
   {slug:'frames', label:'Frames', api:'frame'},
   {slug:'lenses', label:'Lenses', api:'lens'},
-  {slug:'shades', label:'Shades', api:'shade'},
-  {slug:'kids', label:'Kids', api:'kids'},
+  {slug:'shades', label:'Sunglasses', api:'shade'},
 ];
 export const productTypeHref = (slug:string) => '/designs?product_type=' + slug;
+// Who it is for (right side of the header bar): categories men / women / kids in admin > Interests
+export const AUDIENCES:{slug:string; label:string}[] = [
+  {slug:'men', label:'Men'},
+  {slug:'women', label:'Women'},
+  {slug:'kids', label:'Kids'},
+];
 
 // Social profiles. An icon is shown only when its URL is filled in (https only); links open in a new tab.
 export const SOCIAL_LINKS:{instagram:string; tiktok:string; youtube:string; x:string; facebook:string} = {

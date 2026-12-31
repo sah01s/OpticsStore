@@ -4,7 +4,6 @@ import {COPYRIGHT_YEAR,SHOW_PAYMENT_ICONS,STORE_NAME,productTypeHref} from '@/li
 import {useStore} from '@/lib/store';
 import {openCookieSettings} from './CookieConsent';
 import {Logo} from './Logo';
-import {useProductTypes} from './useProductTypes';
 
 const POLICIES:[string,string][]=[['Privacy Policy','/privacy'],['Terms of Service','/terms'],['Cookie Policy','/cookies'],['Copyright & DMCA','/dmca'],['Accessibility','/accessibility']];
 
@@ -29,10 +28,8 @@ export function SiteFooter(){
   const {social}=useStore();
   const SOCIALS=SOCIAL_ICONS.map(s=>({...s,url:socialUrl(social[s.key]||'')})).filter(s=>s.url);
   // Hoodies (and any other product type) only while it has an active product
-  const types=useProductTypes()||[];
-  const hoodies=types.find(t=>t.slug==='hoodie');
   const columns:{title:string;links:[string,string][]}[]=[
-    {title:'Shop',links:[['All Products','/designs'],['Graphic Tees','/designs'],...(hoodies?[[hoodies.label,productTypeHref(hoodies.slug)] as [string,string]]:[]),['New Arrivals','/designs?sort=newest'],['Bestsellers','/designs?sort=popular'],['Sale','/designs?sale=1']]},
+    {title:'Shop',links:[['All Eyewear','/designs'],['Frames',productTypeHref('frames')],['Lenses',productTypeHref('lenses')],['Sunglasses',productTypeHref('shades')],['Kids','/designs?category=kids'],['New Arrivals','/designs?sort=newest'],['Bestsellers','/designs?sort=popular'],['Sale','/designs?sale=1']]},
     {title:'Explore',links:[['Browse A–Z','/find'],['Collections','/#collections'],['Trending','/designs?sort=popular'],['About '+STORE_NAME,'/about']]},
     {title:'Help',links:[['FAQs','/faq'],['Shipping & Delivery','/shipping'],['Returns & Exchanges','/returns'],['Order Tracking','/track-order'],['Contact Us','/contact']]},
     {title:'Account',links:[['Sign In','/login'],['Create Account','/signup'],['Wishlist','/wishlist'],['Your Orders','/account/orders']]},
@@ -41,7 +38,7 @@ export function SiteFooter(){
     <div className="ps-footer-inner">
       <div className="ps-footer-brand">
         <Logo light/>
-        <p>Original graphic tees.<br/>Designed in-house.</p>
+        <p>Frames, lenses and sunglasses.<br/>Delivered all over Pakistan.</p>
         {SOCIALS.length>0&&<div className="ps-social">{SOCIALS.map(s=><a key={s.key} href={s.url!} target="_blank" rel="noopener noreferrer" aria-label={s.name+' (opens in a new tab)'}>{s.icon}</a>)}</div>}
       </div>
       {columns.map(c=><nav key={c.title} className="ps-footer-col" aria-label={c.title}>

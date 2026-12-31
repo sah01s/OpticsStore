@@ -1,13 +1,13 @@
 'use client';
 import {useState} from 'react';
 import Link from 'next/link';
-import {ArrowRight,Mail,Palette,RotateCcw,Send,ShieldCheck,Truck} from 'lucide-react';
+import {ArrowRight,Eye,Mail,RotateCcw,Send,ShieldCheck,Truck} from 'lucide-react';
 import {getActiveProducts,getDesigns,subscribeNewsletter,toDesign,type ApiInterest,type DesignParams} from '@/lib/api';
 import {PRODUCT_TYPES,collectionHref,collectionImage,productTypeHref} from '@/lib/config';
 import {useStore} from '@/lib/store';
 import {ProductCard,ProductCardSkeleton} from './ProductCard';
 import {Flame} from './interestIcons';
-import {StickerIcon} from './stickerIcons';
+import {EyewearIcon} from './eyewearIcons';
 import {useApi} from './useApi';
 
 type Wish={onWish:(id:string)=>void;wishlist:string[]};
@@ -26,10 +26,10 @@ export function SectionError({error,retry}:{error:string;retry:()=>void}){
 // ---- Shop by Interest ----
 export function InterestsSection({interests,error,retry}:{interests:ApiInterest[]|null;error:string;retry:()=>void}){
   return <section className="ps-section" aria-labelledby="ps-interest-title">
-    <SectionHead id="ps-interest-title" title="Shop by Interest" href="/designs" linkText="View All Categories"/>
+    <SectionHead id="ps-interest-title" title="Shop for Men, Women & Kids" href="/designs" linkText="View All Categories"/>
     {error?<SectionError error={error} retry={retry}/>:!interests?
       <div className="ps-interests" aria-hidden="true">{Array.from({length:12},(_,i)=><span key={i} className="ps-interest ps-skel-box"/>)}</div>:
-      <div className="ps-interests">{interests.slice(0,12).map(x=><Link key={x.category_id} href={'/designs?category='+encodeURIComponent(x.category_slug)} className="ps-interest"><StickerIcon slug={x.category_slug} size={40}/><span>{x.category_name}</span></Link>)}</div>}
+      <div className="ps-interests">{interests.slice(0,12).map(x=><Link key={x.category_id} href={'/designs?category='+encodeURIComponent(x.category_slug)} className="ps-interest"><EyewearIcon kind={x.category_slug} size={40}/><span>{x.category_name}</span></Link>)}</div>}
   </section>;
 }
 
@@ -87,8 +87,8 @@ export function WhyShop(){
   const {freeShipping,freeLabel}=useStore();
   const items=[
     freeShipping>0?{icon:<Truck/>,title:'Free Delivery',text:'On orders '+freeLabel+'+'}:{icon:<Truck/>,title:'Delivery All Over Pakistan',text:'Cash on Delivery available'},
-    {icon:<ShieldCheck/>,title:'Premium Quality',text:'Soft, durable, and made to last'},
-    {icon:<Palette/>,title:'Designed In-House',text:'Original designs by the Abbasi Optics team'},
+    {icon:<ShieldCheck/>,title:'Quality Eyewear',text:'Strong frames, clear lenses'},
+    {icon:<Eye/>,title:'Your Prescription',text:'Lenses made to your eyesight'},
     {icon:<RotateCcw/>,title:'Easy Returns',text:'Hassle-free returns'},
   ];
   return <section className="ps-why" aria-labelledby="ps-why-title">
