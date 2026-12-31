@@ -1,0 +1,18 @@
+node_modules
+.next
+data/auth.json
+*.log
+.env*
+
+# Local image library (do not commit uploaded user media)
+/data/design-library/
+.env.local
+
+.vercel
+
+next-env.d.ts
+
+env.local
+
+# Design reference mockups (local only, not part of the site)
+/design-ref/
