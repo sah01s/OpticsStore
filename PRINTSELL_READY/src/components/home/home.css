@@ -533,3 +533,7 @@ footer.ps-footer{background:#2e2219;color:#eadfce}
 .ps-drawer a.ps-drawer-all{background:var(--ps-purple);color:#fff}
 /* header bar icons: white circle, thin brown ring */
 .ps-iconbar-item>svg{background:#fff;box-shadow:inset 0 0 0 1px #e0d4c2}
+.ao-drawer-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ao-drawer-chips a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;background:#fff;border:1px solid #e0d4c2;border-radius:999px;font-size:13px;font-weight:700}
+.ao-drawer-chips a:hover{border-color:var(--ps-orange)}
+.ps-drawer-body{overflow-y:auto}

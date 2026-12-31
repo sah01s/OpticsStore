@@ -5,7 +5,7 @@ import {useRouter,usePathname} from 'next/navigation';
 import {ArrowLeft,ArrowRight,ChevronDown,Heart,Menu,Search,ShoppingCart,Tag,Truck,UserRound,X,Eye,Glasses} from 'lucide-react';
 import {getDeals,getInterests,getMe,logoutCustomer,type ApiDeals,type ApiInterest} from '@/lib/api';
 import {useStore} from '@/lib/store';
-import {PROMO_CODE,PROMO_TEXT,SHOW_PROMO_BANNER,collectionHref,productTypeHref,PRODUCT_TYPES,AUDIENCES} from '@/lib/config';
+import {PROMO_CODE,PROMO_TEXT,SHOW_PROMO_BANNER,collectionHref,productTypeHref,PRODUCT_TYPES,AUDIENCES,FRAME_SHAPES,LENS_TYPES} from '@/lib/config';
 import {useProductTypes} from './useProductTypes';
 import {EyewearIcon} from './eyewearIcons';
 import {Logo} from './Logo';
@@ -197,6 +197,11 @@ function ShopDrawer({open,onClose,interests,collectionsMenu,types}:{open:boolean
           <h3 className="ps-drawer-h">Shop For</h3>
           <div className="ps-drawer-rows">{AUDIENCES.map(a=><Link key={a.slug} href={'/designs?category='+a.slug} onClick={onClose} className="ps-drawer-row">
             <EyewearIcon kind={a.slug} size={34}/><span>{a.label}</span><ArrowRight aria-hidden="true"/></Link>)}</div>
+          {/* frame shapes and lens types as small chips */}
+          <h3 className="ps-drawer-h">Frame Shapes</h3>
+          <div className="ao-drawer-chips">{FRAME_SHAPES.map(a=><Link key={a.slug} href={'/designs?category='+a.slug} onClick={onClose}><EyewearIcon kind={a.slug} size={22}/>{a.label}</Link>)}</div>
+          <h3 className="ps-drawer-h">Lens Types</h3>
+          <div className="ao-drawer-chips">{LENS_TYPES.map(a=><Link key={a.slug} href={'/designs?category='+a.slug} onClick={onClose}><EyewearIcon kind={a.slug} size={22}/>{a.label}</Link>)}</div>
           <div className="ps-drawer-quick">
             <Link href="/designs?sort=newest" onClick={onClose}>New Arrivals</Link>
             <Link href="/designs?sort=popular" onClick={onClose}>Bestsellers</Link>

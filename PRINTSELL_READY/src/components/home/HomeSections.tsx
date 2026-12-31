@@ -8,6 +8,18 @@ import {useStore} from '@/lib/store';
 import {ProductCard,ProductCardSkeleton} from './ProductCard';
 import {Flame} from './interestIcons';
 import {EyewearIcon} from './eyewearIcons';
+import {AUDIENCES,FRAME_SHAPES,LENS_TYPES} from '@/lib/config';
+const AUDIENCE_SLUGS=AUDIENCES.map(a=>a.slug);
+
+// ---- Frame shapes and lens types (each tile opens the filtered list) ----
+export function ShapeTiles({id,title,subtitle,items}:{id:string;title:string;subtitle:string;items:{slug:string;label:string}[]}){
+  return <section className="ps-section" aria-labelledby={id}>
+    <SectionHead id={id} title={title} subtitle={subtitle}/>
+    <div className="ps-interests">{items.map(x=><Link key={x.slug} href={'/designs?category='+x.slug} className="ps-interest"><EyewearIcon kind={x.slug} size={40}/><span>{x.label}</span></Link>)}</div>
+  </section>;
+}
+export const FrameShapes=()=><ShapeTiles id="ao-shapes" title="Frames by Shape" subtitle="Round, rimless, aviator and more." items={FRAME_SHAPES}/>;
+export const LensTypes=()=><ShapeTiles id="ao-lens-types" title="Lens Types" subtitle="Transparent, colored, blue-cut and photochromic." items={LENS_TYPES}/>;
 import {useApi} from './useApi';
 
 type Wish={onWish:(id:string)=>void;wishlist:string[]};
@@ -29,7 +41,7 @@ export function InterestsSection({interests,error,retry}:{interests:ApiInterest[
     <SectionHead id="ps-interest-title" title="Shop for Men, Women & Kids" href="/designs" linkText="View All Categories"/>
     {error?<SectionError error={error} retry={retry}/>:!interests?
       <div className="ps-interests" aria-hidden="true">{Array.from({length:12},(_,i)=><span key={i} className="ps-interest ps-skel-box"/>)}</div>:
-      <div className="ps-interests">{interests.slice(0,12).map(x=><Link key={x.category_id} href={'/designs?category='+encodeURIComponent(x.category_slug)} className="ps-interest"><EyewearIcon kind={x.category_slug} size={40}/><span>{x.category_name}</span></Link>)}</div>}
+      <div className="ps-interests">{interests.filter(x=>AUDIENCE_SLUGS.includes(x.category_slug)).map(x=><Link key={x.category_id} href={'/designs?category='+encodeURIComponent(x.category_slug)} className="ps-interest"><EyewearIcon kind={x.category_slug} size={40}/><span>{x.category_name}</span></Link>)}</div>}
   </section>;
 }
 

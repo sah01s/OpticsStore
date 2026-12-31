@@ -21,6 +21,20 @@ const ICONS:Record<string,()=>React.ReactNode>={
     <circle cx="6.6" cy="15.4" r=".9" fill={G}/><circle cx="33.4" cy="15.4" r=".9" fill={G}/></g>,
   // kids: small round frame with a strap
   kids:()=><g><circle cx="14" cy="20" r="5.2" {...line}/><circle cx="26" cy="20" r="5.2" {...line}/>{bridge(19)}<path d="M8.8 20q-2.8 7 11.2 7.2T31.2 20" {...line} stroke={G} strokeDasharray="1.6 2.2"/></g>,
+  // ---- frame shapes ----
+  round:()=><g>{arms(18,7.6,32.4)}<circle cx="13" cy="20.5" r="5.4" {...line}/><circle cx="27" cy="20.5" r="5.4" {...line}/>{bridge(19)}</g>,
+  rectangle:()=><g>{arms(17.5,6,34)}<rect x="6" y="16.5" width="11.5" height="7" rx="1.6" {...line}/><rect x="22.5" y="16.5" width="11.5" height="7" rx="1.6" {...line}/><path d="M17.5 18.5h5" {...line}/></g>,
+  square:()=><g>{arms(16,7,33)}<rect x="7" y="15" width="10.4" height="10.4" rx="1.6" {...line}/><rect x="22.6" y="15" width="10.4" height="10.4" rx="1.6" {...line}/>{bridge(17.5)}</g>,
+  aviator:()=><g><path d="M6.5 15.5h27M17.6 16.5q2.4-1 4.8 0" {...line}/><path d="M6.8 15.6q-.6 9.4 5.2 9.6t5.6-8.6" {...line}/><path d="M33.2 15.6q.6 9.4-5.2 9.6t-5.6-8.6" {...line}/></g>,
+  'cat-eye':()=>ICONS.women(),
+  oval:()=><g>{arms(19,6.8,33.2)}<ellipse cx="12.4" cy="20.5" rx="5.6" ry="4.2" {...line}/><ellipse cx="27.6" cy="20.5" rx="5.6" ry="4.2" {...line}/>{bridge(19.5)}</g>,
+  rimless:()=><g><path d="M7 17q0 7 5.6 7T18 17M22 17q0 7 5.4 7T33 17" {...line} strokeDasharray="1.4 2.2"/><path d="M5 16.5h2.4M32.6 16.5H35M18 17q2-2 4 0" {...line}/></g>,
+  'half-rim':()=><g>{arms(16.5,6.5,33.5)}<path d="M6.5 16.5h11M22.5 16.5h11" {...line} strokeWidth={2.6}/><path d="M6.6 17q.4 7.2 5.4 7.2t5.4-7.2M22.6 17q.4 7.2 5.4 7.2t5.4-7.2" {...line} strokeDasharray="1.4 2.2"/>{bridge(16.8)}</g>,
+  // ---- lens types ----
+  'transparent-lens':()=><g><circle cx="20" cy="20" r="9" {...line}/><path d="M15 17q1.6-2.8 4.6-3.2M14.6 20.6v.1" {...line} stroke={G}/></g>,
+  'colored-lens':()=><g><circle cx="20" cy="20" r="9" {...line}/><circle cx="20" cy="20" r="5" fill="#8ab3a0" stroke="#5f8b78" strokeWidth={1.2}/><circle cx="20" cy="20" r="2" fill="#2f241b"/><circle cx="18" cy="18" r="1" fill="#fff"/></g>,
+  'blue-cut-lens':()=><g><circle cx="20" cy="20" r="9" {...line} fill="#e3eef7"/><path d="M8 12l6 5M10 9l5 6" {...line} stroke="#3d7bc4"/><path d="M15.5 18.5l3 3 5-6" {...line}/></g>,
+  'photochromic-lens':()=><g><circle cx="20" cy="21" r="8.4" {...line}/><path d="M20 12.6a8.4 8.4 0 0 1 0 16.8z" fill={B}/><path d="M9 9.5v2.2M5.5 13h2.2M6.6 10.2l1.4 1.4" {...line} stroke={G}/></g>,
 };
 export function EyewearIcon({kind,size=34,className}:{kind:string;size?:number;className?:string}){
   const draw=ICONS[kind]||ICONS.frames;

@@ -118,3 +118,22 @@ export const MOCKUP_COLORS = [
 // Every other color is the <file>-white.webp photo tinted with the color. To use a real photo for a color, drop it in
 // public/mockups and add its name here, e.g. 'hoodie-black'.
 export const REAL_MOCKUPS:string[] = [];
+
+// Frame shapes and lens types. Each one is a category (seed 0108), so the
+// product filter and /designs?category=round work for them too.
+export const FRAME_SHAPES:{slug:string; label:string}[] = [
+  {slug:'round', label:'Round'},
+  {slug:'rectangle', label:'Rectangle'},
+  {slug:'square', label:'Square'},
+  {slug:'aviator', label:'Aviator'},
+  {slug:'cat-eye', label:'Cat-Eye'},
+  {slug:'oval', label:'Oval'},
+  {slug:'rimless', label:'Rimless'},
+  {slug:'half-rim', label:'Half-Rim'},
+];
+export const LENS_TYPES:{slug:string; label:string}[] = [
+  {slug:'transparent-lens', label:'Transparent'},
+  {slug:'colored-lens', label:'Colored'},
+  {slug:'blue-cut-lens', label:'Blue-Cut'},
+  {slug:'photochromic-lens', label:'Photochromic'},
+];

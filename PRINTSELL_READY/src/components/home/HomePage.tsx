@@ -1,7 +1,7 @@
 'use client';
 import {getInterests} from '@/lib/api';
 import {Hero} from './Hero';
-import {Collections,DesignRow,InterestsSection,Newsletter,ProductTypes,WhyShop} from './HomeSections';
+import {Collections,DesignRow,InterestsSection,FrameShapes,LensTypes,Newsletter,ProductTypes,WhyShop} from './HomeSections';
 import {useApi} from './useApi';
 
 export function HomePage({onWish,wishlist}:{onWish:(id:string)=>void;wishlist:string[]}){
@@ -16,6 +16,8 @@ export function HomePage({onWish,wishlist}:{onWish:(id:string)=>void;wishlist:st
       {/* Only designs with at least 1 order; the row is hidden when there are none */}
       <DesignRow id="ps-best-title" title="Bestsellers" subtitle="Fan favorites that never go out of style." href="/designs?sort=popular" linkText="View Bestsellers" badge="Bestseller" hideWhenEmpty params={{sort:'popular',minOrders:1,limit:6}} onWish={onWish} wishlist={wishlist}/>
       <ProductTypes/>
+      <FrameShapes/>
+      <LensTypes/>
       <Collections/>
       <DesignRow id="ps-new-title" title="New Arrivals" subtitle="The latest designs from the Abbasi Optics team." href="/designs?sort=newest" linkText="View New Arrivals" badge="New" params={{sort:'newest',limit:6}} onWish={onWish} wishlist={wishlist}/>
       <WhyShop/>
