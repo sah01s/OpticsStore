@@ -463,16 +463,52 @@ footer.ps-footer{display:block;background:var(--ps-navy);color:#E5E7EB;padding:0
 .ps-deals-note{font-size:12px;color:#48413b}
 @media (max-width:700px){.ps-deals-inner{padding:8px 12px;font-size:12.5px;gap:6px 12px}.ps-deals-note{display:none}}
 
-/* Abbasi Optics hero (drawn with code): warm brown background, gold glow behind the AO mark like the shop sign */
-.ao-hero{background:radial-gradient(ellipse at 78% 50%,#5a4019 0%,#2a1d10 40%,#120d08 100%);color:#fff}
-.ao-hero-inner{max-width:1392px;margin:0 auto;padding:64px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
-.ao-hero-copy{max-width:620px}
-.ao-hero .ps-hero-eyebrow{color:#f3c873;text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:13px;margin:0 0 10px}
-.ao-hero .ps-hero-heading{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 16px;color:#fff}
-.ao-hero .ps-hero-heading em{font-style:normal;color:#f3c873}
-.ao-hero .ps-hero-sub{font-size:17px;line-height:1.6;color:#f5eadc;margin:0 0 26px}
+/* ===== Abbasi Optics theme: light linen / travertine, tortoise brown and soft gold (from the hero photo) ===== */
+:root{
+  --ps-purple:#7a4a28;--ps-purple-hover:#5e3820;--ps-purple-dark:#5e3820;--ps-purple-soft:#f6efe4;
+  --ps-orange:#b8893b;--ps-orange-hover:#9f7430;--ps-star:#c79a3e;
+  --ps-text:#2f241b;--ps-muted:#7a6d5f;--ps-bg:#f7f3ec;--ps-tile:#f1ebe1;--ps-border:#e6ddcf;--ps-navy:#2e2219;
+}
+body{background:#fbf8f3}
+.ps-topbar{background:#6b4a2e;color:#fbf3e6}
+.ps-header{background:#f6f1e8;color:var(--ps-text);border-bottom:1px solid #e6ddcf}
+.ps-header .ps-logo,.ps-header .ps-logo-name{color:#3a2a1d}
+.ps-header .ps-action,.ps-header .ps-action-text b{color:#3a2a1d}
+.ps-header .ps-action-text small{color:#8a6f52}
+.ps-header .ps-action:hover,.ps-header .ps-action:hover b{color:var(--ps-purple)}
+.ps-header .ps-menu-btn,.ps-header button{color:#3a2a1d}
+.ps-search{border-color:#d9ccb8;background:#fff}
+.ps-iconbar{background:#efe7da;border-top:1px solid #e3d8c7;box-shadow:none}
+.ps-iconbar-item{color:#3a2a1d}
+.ps-iconbar-item>svg{background:#fff;box-shadow:inset 0 0 0 1px #e3d8c7}
+.ps-iconbar-item:hover>svg{background:#fff8ec;box-shadow:inset 0 0 0 1px var(--ps-orange)}
+.ps-header .ps-iconbar-box{background:var(--ps-purple);color:#fff}
+.ps-header .ps-burger,.ps-header .ps-burger svg{color:#3a2a1d}
+.ps-iconbar-sep{background:#d9ccb8}
+footer.ps-footer{background:#2e2219;color:#eadfce}
+
+/* Abbasi Optics hero: the eyewear photo, text on its empty left side */
+.ao-hero{position:relative;overflow:hidden;background:#efe6d8;color:var(--ps-text);min-height:clamp(380px,40vw,560px);display:flex;align-items:center}
+.ao-hero-bg{position:absolute;inset:0}
+.ao-hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.ao-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,241,232,.92) 0%,rgba(247,241,232,.75) 32%,rgba(247,241,232,0) 58%)}
+.ao-hero-inner{position:relative;width:100%;max-width:1392px;margin:0 auto;padding:56px 24px}
+.ao-hero-copy{max-width:560px}
+.ao-hero .ps-hero-eyebrow{color:var(--ps-orange);text-transform:uppercase;letter-spacing:.14em;font-weight:800;font-size:13px;margin:0 0 10px}
+.ao-hero .ps-hero-heading{font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0 0 16px;color:#2f241b}
+.ao-hero .ps-hero-heading em{font-style:normal;color:var(--ps-purple)}
+.ao-hero .ps-hero-sub{font-size:17px;line-height:1.6;color:#5a4a3a;margin:0 0 26px}
 .ao-hero .ps-hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.ao-hero .ps-hero-trust{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:26px 0 0;color:#f5eadc;font-size:14px}
+.ao-btn-outline{background:transparent;color:var(--ps-purple);border:1.5px solid var(--ps-purple)}
+.ao-btn-outline:hover{background:var(--ps-purple);color:#fff}
+.ao-hero .ps-hero-trust{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:26px 0 0;color:#5a4a3a;font-size:14px}
 .ao-hero .ps-hero-trust li{display:flex;align-items:center;gap:6px}
-.ao-hero-mark{width:min(380px,34vw);height:auto;filter:drop-shadow(0 0 26px rgba(255,214,140,.55))}
-@media(max-width:760px){.ao-hero-inner{flex-direction:column-reverse;padding:36px 18px;text-align:left}.ao-hero-mark{width:160px}}
+@media(max-width:760px){
+  .ao-hero{flex-direction:column;align-items:stretch;min-height:0}
+  .ao-hero-bg{position:relative;height:220px}
+  .ao-hero-bg img{object-position:72% center}
+  .ao-hero-bg::after{display:none}
+  .ao-hero-inner{padding:24px 16px 30px}
+}
+.ao-hero .ps-btn-purple,.ao-hero .ps-btn-purple:hover{color:#fff}
+.ao-hero .ao-btn-outline{color:var(--ps-purple)}.ao-hero .ao-btn-outline:hover{color:#fff}
