@@ -537,12 +537,3 @@ footer.ps-footer{background:#2e2219;color:#eadfce}
 .ao-drawer-chips a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;background:#fff;border:1px solid #e0d4c2;border-radius:999px;font-size:13px;font-weight:700}
 .ao-drawer-chips a:hover{border-color:var(--ps-orange)}
 .ps-drawer-body{overflow-y:auto}
-
-/* Home sections centered: heading in the middle, "View all" under it, tiles centered */
-.ps-home .ps-section .ps-head{flex-direction:column;align-items:center;text-align:center;gap:6px}
-.ps-home .ps-section .ps-head h2{justify-content:center}
-.ps-interests{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.ps-interests .ps-interest{width:112px}
-.ps-types{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.ps-types .ps-type{width:min(100%,320px)}
-@media(max-width:640px){.ps-interests .ps-interest{width:calc(25% - 9px)}}
