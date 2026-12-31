@@ -7,7 +7,6 @@ import {getDeals,getInterests,getMe,logoutCustomer,type ApiDeals,type ApiInteres
 import {useStore} from '@/lib/store';
 import {PROMO_CODE,PROMO_TEXT,SHOW_PROMO_BANNER,collectionHref,productTypeHref,PRODUCT_TYPES,AUDIENCES} from '@/lib/config';
 import {useProductTypes} from './useProductTypes';
-import {StickerIcon} from './stickerIcons';
 import {EyewearIcon} from './eyewearIcons';
 import {Logo} from './Logo';
 
@@ -176,8 +175,6 @@ function ShopDrawer({open,onClose,interests,collectionsMenu,types}:{open:boolean
     const old=document.body.style.overflow;document.body.style.overflow='hidden';
     return()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=old};
   },[open,onClose]);
-  const big=(v:View,title:string,sub:string)=><button type="button" className="ps-drawer-big" onClick={()=>setView(v)}>
-    <span><b>{title}</b><small>{sub}</small></span><ArrowRight aria-hidden="true"/></button>;
   const lists:Record<Exclude<View,'main'>,{title:string;items:{label:string;href:string;slug:string}[]|null}>={
     designs:{title:'Shop Designs',items:interests&&interests.map(i=>({label:i.category_name,href:'/designs?category='+encodeURIComponent(i.category_slug),slug:i.category_slug}))},
     collections:{title:'Collections',items:collectionsMenu&&collectionsMenu.map(([label,href])=>({label,href,slug:label.toLowerCase().replace(/[^a-z]+/g,'-')}))},
@@ -192,21 +189,23 @@ function ShopDrawer({open,onClose,interests,collectionsMenu,types}:{open:boolean
       </div>
       <div className="ps-drawer-body">
         {view==='main'?<>
-          {big('designs','Shop Designs','Every category, from Funny to Fantasy')}
-          {big('collections','Collections','Themed drops picked by our team')}
-          {big('apparel','Apparel','Tees, hoodies, tank tops and more')}
+          {/* what it is */}
+          <h3 className="ps-drawer-h">Shop Eyewear</h3>
+          <div className="ps-drawer-rows">{PRODUCT_TYPES.map(t=><Link key={t.slug} href={productTypeHref(t.slug)} onClick={onClose} className="ps-drawer-row">
+            <EyewearIcon kind={t.slug} size={34}/><span>{t.label}</span><ArrowRight aria-hidden="true"/></Link>)}</div>
+          {/* who it is for */}
+          <h3 className="ps-drawer-h">Shop For</h3>
+          <div className="ps-drawer-rows">{AUDIENCES.map(a=><Link key={a.slug} href={'/designs?category='+a.slug} onClick={onClose} className="ps-drawer-row">
+            <EyewearIcon kind={a.slug} size={34}/><span>{a.label}</span><ArrowRight aria-hidden="true"/></Link>)}</div>
           <div className="ps-drawer-quick">
             <Link href="/designs?sort=newest" onClick={onClose}>New Arrivals</Link>
             <Link href="/designs?sort=popular" onClick={onClose}>Bestsellers</Link>
-            <Link href="/designs?sale=1" onClick={onClose} className="orange">Sale</Link>
+            <Link href="/track-order" onClick={onClose}>Track Order</Link>
           </div>
-          <h3 className="ps-drawer-h">Popular Products</h3>
-          <div className="ps-drawer-tiles">{(types||[]).map(t=><Link key={t.slug} href={productTypeHref(t.slug)} onClick={onClose} className="ps-drawer-tile">
-            <span>{t.label}</span><StickerIcon slug={t.slug} size={40}/></Link>)}</div>
         </>:<>
           <h3 className="ps-drawer-title">{lists[view].title}</h3>
           <div className="ps-drawer-list">{lists[view].items===null?<span className="ps-dd-note">Loading…</span>:lists[view].items!.map(it=>
-            <Link key={it.href} href={it.href} onClick={onClose}><StickerIcon slug={it.slug} size={28}/>{it.label}</Link>)}</div>
+            <Link key={it.href} href={it.href} onClick={onClose}><EyewearIcon kind={it.slug} size={28}/>{it.label}</Link>)}</div>
         </>}
       </div>
       <div className="ps-drawer-foot"><Link href="/designs" onClick={onClose} className="ps-drawer-all">Shop All Eyewear</Link></div>

@@ -1,25 +1,28 @@
-// Round icons for the header bar: Frames, Lenses, Sunglasses (left) and Men, Women, Kids (right).
-// 40x40 drawings in the Abbasi Optics colors: brown outline, gold and cream fills.
-const B='#3b2716',G='#d9a441',C='#fff6e6',D='#2b2118';
-const line={stroke:B,strokeWidth:2.2,strokeLinecap:'round' as const,strokeLinejoin:'round' as const};
+// Line icons for the header bar and the Shop menu, all drawn as glasses so they match:
+// Frames (classic), Lenses (two clear lenses), Sunglasses (dark lenses),
+// Men (square frame), Women (cat-eye frame), Kids (small round frame). 40x40, brown line + soft gold.
+const B='#6b4a2e',G='#c9a25a';
+const line={fill:'none',stroke:B,strokeWidth:1.9,strokeLinecap:'round' as const,strokeLinejoin:'round' as const};
+const bridge=(y:number)=><path d={`M17.4 ${y}q2.6-2.2 5.2 0`} {...line}/>;
+const arms=(y:number,l:number,r:number)=><path d={`M${l} ${y}l-3.5-1.6M${r} ${y}l3.5-1.6`} {...line}/>;
 
-function glasses(lens:string,y=20,w=11){
-  return <g {...line}>
-    <rect x={20-3-w} y={y-5} width={w} height={10} rx={4} fill={lens}/>
-    <rect x={20+3} y={y-5} width={w} height={10} rx={4} fill={lens}/>
-    <path d={`M17 ${y-1}q3-2.5 6 0M${20-3-w} ${y-3}l-3-1.5M${20+3+w} ${y-3}l3-1.5`} fill="none"/>
-  </g>;
-}
-const D_ICONS:Record<string,()=>React.ReactNode>={
-  frames:()=>glasses(C),
-  shades:()=>glasses(D),
-  lenses:()=><g {...line}><ellipse cx="15" cy="20" rx="8" ry="9" fill="#e6f3fb"/><ellipse cx="25" cy="20" rx="8" ry="9" fill={C} opacity=".9"/>
-    <path d="M11 16q3-3 6-2M21 16q3-3 6-2" stroke="#fff" fill="none"/></g>,
-  men:()=><g><circle cx="20" cy="17" r="8" fill={C} {...line}/><path d="M12 15q8-9 16 0" fill={B}/>{glasses(G,18,6)}<path d="M10 33q10-8 20 0" fill={G} {...line}/></g>,
-  women:()=><g><path d="M10 26q-1-17 10-17t10 17z" fill={B}/><circle cx="20" cy="18" r="7.5" fill={C} {...line}/>{glasses(G,18,6)}<path d="M10 33q10-8 20 0" fill={G} {...line}/></g>,
-  kids:()=><g><circle cx="20" cy="19" r="9" fill={C} {...line}/><path d="M13 13q7-6 14 0" fill="none" {...line}/>{glasses('#bfe7ff',20,6)}<path d="M17 25q3 2 6 0" fill="none" {...line}/></g>,
+const ICONS:Record<string,()=>React.ReactNode>={
+  // classic rounded-square frame
+  frames:()=><g>{arms(18,7,33)}<rect x="7" y="16" width="10.4" height="9" rx="3.2" {...line}/><rect x="22.6" y="16" width="10.4" height="9" rx="3.2" {...line}/>{bridge(18)}</g>,
+  // two clear lenses with a shine
+  lenses:()=><g><circle cx="15.5" cy="20" r="7.5" {...line}/><circle cx="24.5" cy="20" r="7.5" {...line} stroke={G}/>
+    <path d="M11.5 17.2q1.6-2 3.8-2.2" {...line} stroke={G}/></g>,
+  // dark lenses
+  shades:()=><g>{arms(18,7,33)}<path d="M7 16.5h10.4v3.6q0 4.9-5.2 4.9T7 20.1z" {...line} fill={B}/><path d="M22.6 16.5H33v3.6q0 4.9-5.2 4.9t-5.2-4.9z" {...line} fill={B}/>{bridge(18)}</g>,
+  // men: straight, square frame
+  men:()=><g>{arms(17.5,6.5,33.5)}<rect x="6.5" y="15.5" width="11" height="8.5" rx="1.4" {...line}/><rect x="22.5" y="15.5" width="11" height="8.5" rx="1.4" {...line}/><path d="M17.5 17.5h5" {...line}/></g>,
+  // women: cat-eye frame with lifted outer corners
+  women:()=><g><path d="M6 15.2q4.8 .3 11.4 1.6v3.4q-.6 4.6-5.4 4.6T6.4 20q-.7-2.6-.4-4.8z" {...line}/><path d="M34 15.2q-4.8 .3-11.4 1.6v3.4q.6 4.6 5.4 4.6t5.6-4.8q.7-2.6.4-4.8z" {...line}/>{bridge(18.2)}
+    <circle cx="6.6" cy="15.4" r=".9" fill={G}/><circle cx="33.4" cy="15.4" r=".9" fill={G}/></g>,
+  // kids: small round frame with a strap
+  kids:()=><g><circle cx="14" cy="20" r="5.2" {...line}/><circle cx="26" cy="20" r="5.2" {...line}/>{bridge(19)}<path d="M8.8 20q-2.8 7 11.2 7.2T31.2 20" {...line} stroke={G} strokeDasharray="1.6 2.2"/></g>,
 };
 export function EyewearIcon({kind,size=34,className}:{kind:string;size?:number;className?:string}){
-  const draw=D_ICONS[kind]||D_ICONS.frames;
-  return <svg width={size} height={size} viewBox="0 0 40 40" className={'ps-sticker '+(className||'')} aria-hidden="true">{draw()}</svg>;
+  const draw=ICONS[kind]||ICONS.frames;
+  return <svg width={size} height={size} viewBox="4 6 32 28" className={'ps-sticker '+(className||'')} aria-hidden="true">{draw()}</svg>;
 }

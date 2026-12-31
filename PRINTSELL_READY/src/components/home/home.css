@@ -512,3 +512,24 @@ footer.ps-footer{background:#2e2219;color:#eadfce}
 }
 .ao-hero .ps-btn-purple,.ao-hero .ps-btn-purple:hover{color:#fff}
 .ao-hero .ao-btn-outline{color:var(--ps-purple)}.ao-hero .ao-btn-outline:hover{color:#fff}
+
+/* Shop menu (drawer) in the light linen theme */
+.ps-drawer{background:#f7f2e9;color:#2f241b}
+.ps-drawer a{color:#2f241b}
+.ps-drawer-top{border-bottom:1px solid #e6ddcf}
+.ps-drawer-top .ps-logo,.ps-drawer-top .ps-logo-name{color:#3a2a1d}
+.ps-drawer-x,.ps-drawer-back{color:#3a2a1d}
+.ps-drawer-h{margin:18px 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ps-orange)}
+.ps-drawer-rows{display:flex;flex-direction:column;background:#fff;border:1px solid #e6ddcf;border-radius:12px;overflow:hidden}
+.ps-drawer-row{display:flex;align-items:center;gap:12px;padding:10px 14px;font-weight:700;font-size:15px}
+.ps-drawer-row+.ps-drawer-row{border-top:1px solid #efe7da}
+.ps-drawer-row span{flex:1}
+.ps-drawer-row>svg:last-child{width:17px;height:17px;color:var(--ps-orange)}
+.ps-drawer-row:hover{background:#fbf6ee}
+.ps-drawer-row .ps-sticker{background:#f6efe4;border-radius:50%}
+.ps-drawer-quick{margin-top:18px}
+.ps-drawer-quick a{border-color:#d9ccb8;color:#3a2a1d}
+.ps-drawer-foot{border-top:1px solid #e6ddcf;background:#f7f2e9}
+.ps-drawer a.ps-drawer-all{background:var(--ps-purple);color:#fff}
+/* header bar icons: white circle, thin brown ring */
+.ps-iconbar-item>svg{background:#fff;box-shadow:inset 0 0 0 1px #e0d4c2}
